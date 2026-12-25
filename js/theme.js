@@ -41,6 +41,9 @@
     background-image: linear-gradient(90deg, var(--surface) 25%, #d3ccbe 50%, var(--surface) 75%);
   }
     /* En-têtes des pages projet */
+      :root:not(.light) section[style*="position:relative"] [style*="linear-gradient(to top"] {
+    background: linear-gradient(to top, rgba(14,14,14,0.9) 0%, rgba(14,14,14,0.65) 45%, rgba(14,14,14,0) 80%) !important;
+  }
       :root.light section[style*="position:relative"] {
     --text: #100f0d;
     --muted: #26231f;
