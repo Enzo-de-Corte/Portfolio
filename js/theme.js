@@ -44,7 +44,7 @@
       :root.light section[style*="position:relative"] {
     --text: #100f0d;
     --muted: #26231f;
-    --accent: #4a3508;
+    --accent: #875200;
     color: var(--text);
   }
   :root.light .proj-tagline,
