@@ -3,6 +3,8 @@
   window.themeLoaded = true;
 
   const css = `
+  :root { color-scheme: dark; background: var(--bg); }
+  :root.light { color-scheme: light; }
   :root.light {
     --bg: #ded8cc;
     --surface: #e8e3d8;
