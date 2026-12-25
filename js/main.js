@@ -145,3 +145,6 @@ document.addEventListener('click', (e) => {
   lb.style.display = 'flex';
   document.body.style.overflow = 'hidden';
 });
+
+  document.body.appendChild(Object.assign(document.createElement('script'), { src: '/Portfolio/js/theme.js'
+}));
