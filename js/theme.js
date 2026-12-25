@@ -84,6 +84,24 @@
   }
   :root.light .card-still { filter: none; }
     /* Cartes Art */
+      :root.light .art-card-info {
+    background: none;
+    isolation: isolate;
+  }
+  :root.light .art-card-info::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: linear-gradient(to top, rgba(222,216,204,0.95) 0%, rgba(222,216,204,0.55) 30%, rgba(222,216,204,0) 65%);
+    opacity: 0;
+    transition: opacity 0.4s;
+  }
+  :root.light .art-card:hover .art-card-info::before { opacity: 1; }
+  :root.light .art-card-title,
+  :root.light .art-card-num {
+    text-shadow: 0 0 6px rgba(222,216,204,1), 0 0 14px rgba(222,216,204,1);
+  }
   :root.light .art-card .slide img,
   :root.light .art-card:hover .slide img { filter: none; }
   :root.light .art-card-info {
