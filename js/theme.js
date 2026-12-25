@@ -26,6 +26,12 @@
   }
   :root.light .hero { background: #0e0e0e; }
 
+  .theme-btn svg { view-transition-name: theme-icon; }
+  ::view-transition-old(theme-icon) { animation: icon-out 0.8s ease both; }
+  ::view-transition-new(theme-icon) { animation: icon-in 0.8s ease both; }
+  @keyframes icon-out { to { transform: translateX(24px); opacity: 0; } }
+  @keyframes icon-in { from { transform: translateX(-24px); opacity: 0; } }
+
   .nav-links { margin-left: auto; }
   .theme-btn {
     display: flex;
