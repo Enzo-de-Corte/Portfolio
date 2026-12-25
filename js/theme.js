@@ -41,7 +41,15 @@
     background-image: linear-gradient(90deg, var(--surface) 25%, #d3ccbe 50%, var(--surface) 75%);
   }
     /* En-têtes des pages projet */
-  :root.light section[style*="position:relative"] [style*="linear-gradient(to top"] {
+    :root.light section[style*="position:relative"] [style*="linear-gradient(to top"] {
+    background: linear-gradient(to top, rgba(222,216,204,0.9) 0%, rgba(222,216,204,0.65) 45%, rgba(222,216,204,0) 80%) !important;
+  }
+  :root.light .proj-title,
+  :root.light .proj-tagline,
+  :root.light .proj-breadcrumb,
+  :root.light .proj-meta-item {
+    text-shadow: 0 0 6px rgba(222,216,204,1), 0 0 16px rgba(222,216,204,0.9);
+  }
     background: linear-gradient(to top, rgba(222,216,204,1) 0%, rgba(222,216,204,0.88) 45%, rgba(222,216,204,0) 80%) !important;
   }
   :root.light section[style*="background:#0e0e0e"],
