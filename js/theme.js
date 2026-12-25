@@ -75,6 +75,14 @@
   }
   :root.light section [style*="rgba(255,255,255,0.6)"] { color: var(--muted) !important; }
   :root.light section svg[stroke^="rgba(255"] { stroke: var(--muted); }
+    /* Cartes de jeux */
+  :root.light .card-info {
+    --text: #100f0d;
+    --muted: #26231f;
+    --accent: #875200;
+    background: linear-gradient(to top, rgba(222,216,204,0.95) 0%, rgba(222,216,204,0.7) 35%, rgba(222,216,204,0) 75%);
+  }
+  :root.light .card-still { filter: none; }
   .nav-links { margin-left: auto; }
   .theme-btn {
     display: flex;
