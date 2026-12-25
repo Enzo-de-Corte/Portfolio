@@ -84,6 +84,19 @@
   }
   :root.light .card-still { filter: none; }
   .nav-links { margin-left: auto; }
+    /* Logos des logiciels */
+  :root.light .card-logo {
+    background: rgba(245,241,232,0.92);
+    border-color: rgba(29,27,24,0.15);
+  }
+  :root.light .card-logo img[src*="logo_unreal"] { filter: invert(1); }
+  :root.light .card-logo img[src*="logo_zbrush"] { filter: brightness(0.6); }
+
+  /* Badge BIC 2026 */
+  :root.light [style*="rgba(0,0,0,0.75)"] {
+    --accent: #875200;
+    background: rgba(245,241,232,0.94) !important;
+  }
   .theme-btn {
     display: flex;
     margin-left: 24px;
