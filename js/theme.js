@@ -30,7 +30,9 @@
     color: var(--text);
   }
   :root.light .hero { background: #0e0e0e; }
-
+  :root.light .media-wrap::before {
+    background-image: linear-gradient(90deg, var(--surface) 25%, #d3ccbe 50%, var(--surface) 75%);
+  }
   .nav-links { margin-left: auto; }
   .theme-btn {
     display: flex;
