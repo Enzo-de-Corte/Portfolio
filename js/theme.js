@@ -19,7 +19,6 @@
   :root.light .btn-send { color: #ffffff; }
 
   /* Les textes posés sur des images restent clairs */
-  :root.light .hero,
   :root.light .card-info,
   :root.light .art-card-info,
   :root.light .related-info,
@@ -29,7 +28,15 @@
     --accent: #c8a96e;
     color: var(--text);
   }
-  :root.light .hero { background: #0e0e0e; }
+    :root.light .hero-bg video { filter: brightness(0.95) !important; }
+  :root.light .hero-bg::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background:
+      linear-gradient(to top, rgba(222,216,204,1) 0%, rgba(222,216,204,0.2) 70%),
+      linear-gradient(to right, rgba(222,216,204,0.9) 0%, rgba(222,216,204,0) 70%);
+  }
   :root.light .media-wrap::before {
     background-image: linear-gradient(90deg, var(--surface) 25%, #d3ccbe 50%, var(--surface) 75%);
   }
