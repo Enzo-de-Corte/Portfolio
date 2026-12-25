@@ -42,17 +42,16 @@
     border-radius: 8px;
     color: var(--accent);
     cursor: pointer;
-    ::view-transition-old(root),
-    ::view-transition-new(root) { animation-duration: 0.8s; }
+  }
+  ::view-transition-old(root),
+  ::view-transition-new(root) { animation-duration: 0.8s; }
   }
   @media (max-width: 900px) {
     .nav-burger { margin-left: auto; }
     .theme-btn { margin-left: 16px; }
   }`;
   document.head.insertAdjacentHTML('beforeend', `<style>${css}</style>`);
-    try { if (localStorage.getItem('theme') === 'light') document.documentElement.classList.add('light'); } catch (e) {}
-  document.addEventListener('DOMContentLoaded', () => {
-
+    
   const nav = document.querySelector('nav');
   if (!nav) return;
 
