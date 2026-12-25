@@ -1,6 +1,9 @@
 (() => {
+  if (window.themeLoaded) return;
+  window.themeLoaded = true;
+
   const css = `
-    :root.light {
+  :root.light {
     --bg: #ded8cc;
     --surface: #e8e3d8;
     --border: #c4bcac;
@@ -26,12 +29,6 @@
   }
   :root.light .hero { background: #0e0e0e; }
 
-  .theme-btn svg { view-transition-name: theme-icon; }
-  ::view-transition-old(theme-icon) { animation: icon-out 0.8s ease both; }
-  ::view-transition-new(theme-icon) { animation: icon-in 0.8s ease both; }
-  @keyframes icon-out { to { transform: translateX(24px); opacity: 0; } }
-  @keyframes icon-in { from { transform: translateX(-24px); opacity: 0; } }
-
   .nav-links { margin-left: auto; }
   .theme-btn {
     display: flex;
@@ -43,40 +40,52 @@
     color: var(--accent);
     cursor: pointer;
   }
-  ::view-transition-old(root),
-  ::view-transition-new(root) { animation-duration: 0.8s; }
-  }
   @media (max-width: 900px) {
     .nav-burger { margin-left: auto; }
     .theme-btn { margin-left: 16px; }
-  }`;
+  }
+
+  /* Fondu de la page et glissement de l'icône */
+  ::view-transition-old(root),
+  ::view-transition-new(root) { animation-duration: 0.8s; }
+  .theme-btn svg { view-transition-name: theme-icon; }
+  ::view-transition-old(theme-icon) { animation: icon-out 0.8s ease both; }
+  ::view-transition-new(theme-icon) { animation: icon-in 0.8s ease both; }
+  @keyframes icon-out { to { transform: translateX(24px); opacity: 0; } }
+  @keyframes icon-in { from { transform: translateX(-24px); opacity: 0; } }`;
   document.head.insertAdjacentHTML('beforeend', `<style>${css}</style>`);
-    
-  const nav = document.querySelector('nav');
-  if (!nav) return;
-
-  const icon = paths => `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round">${paths}</svg>`;
-  const moon = icon('<path d="M21 13A9 9 0 1 1 11 3a7 7 0 0 0 10 10z"/>');
-  const sun = icon('<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.5 1.5M17.5 17.5L19 19M5 19l1.5-1.5M17.5 6.5L19 5"/>');
-
-  const btn = document.createElement('button');
-  btn.className = 'theme-btn';
-  nav.appendChild(btn);
-
-  const apply = light => {
-    document.documentElement.classList.toggle('light', light);
-    btn.innerHTML = light ? sun : moon;
-    btn.setAttribute('aria-label', light ? 'Switch to dark mode' : 'Switch to light mode');
-  };
 
   let saved;
   try { saved = localStorage.getItem('theme'); } catch (e) {}
-  apply(saved === 'light');
+  document.documentElement.classList.toggle('light', saved === 'light');
 
-  btn.addEventListener('click', () => {
-    const light = !document.documentElement.classList.contains('light');
-       if (document.startViewTransition) document.startViewTransition(() => apply(light));
-    else apply(light);
-    try { localStorage.setItem('theme', light ? 'light' : 'dark'); } catch (e) {}
-  });
- })();
+  const init = () => {
+    const nav = document.querySelector('nav');
+    if (!nav) return;
+
+    const icon = paths => `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round">${paths}</svg>`;
+    const moon = icon('<path d="M21 13A9 9 0 1 1 11 3a7 7 0 0 0 10 10z"/>');
+    const sun = icon('<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.5 1.5M17.5 17.5L19 19M5 19l1.5-1.5M17.5 6.5L19 5"/>');
+
+    const btn = document.createElement('button');
+    btn.className = 'theme-btn';
+    nav.appendChild(btn);
+
+    const apply = light => {
+      document.documentElement.classList.toggle('light', light);
+      btn.innerHTML = light ? sun : moon;
+      btn.setAttribute('aria-label', light ? 'Switch to dark mode' : 'Switch to light mode');
+    };
+    apply(saved === 'light');
+
+    btn.addEventListener('click', () => {
+      const light = !document.documentElement.classList.contains('light');
+      if (document.startViewTransition) document.startViewTransition(() => apply(light));
+      else apply(light);
+      try { localStorage.setItem('theme', light ? 'light' : 'dark'); } catch (e) {}
+    });
+  };
+
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
+  else init();
+})();
