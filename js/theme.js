@@ -36,6 +36,8 @@
     border-radius: 8px;
     color: var(--accent);
     cursor: pointer;
+    ::view-transition-old(root),
+    ::view-transition-new(root) { animation-duration: 0.5s; }
   }
   @media (max-width: 900px) {
     .nav-burger { margin-left: auto; }
@@ -66,7 +68,8 @@
 
   btn.addEventListener('click', () => {
     const light = !document.documentElement.classList.contains('light');
-    apply(light);
+       if (document.startViewTransition) document.startViewTransition(() => apply(light));
+    else apply(light);
     try { localStorage.setItem('theme', light ? 'light' : 'dark'); } catch (e) {}
   });
 })();
