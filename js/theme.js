@@ -44,6 +44,8 @@
     .theme-btn { margin-left: 16px; }
   }`;
   document.head.insertAdjacentHTML('beforeend', `<style>${css}</style>`);
+    try { if (localStorage.getItem('theme') === 'light') document.documentElement.classList.add('light'); } catch (e) {}
+  document.addEventListener('DOMContentLoaded', () => {
 
   const nav = document.querySelector('nav');
   if (!nav) return;
