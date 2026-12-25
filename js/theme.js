@@ -40,6 +40,16 @@
   :root.light .media-wrap::before {
     background-image: linear-gradient(90deg, var(--surface) 25%, #d3ccbe 50%, var(--surface) 75%);
   }
+    /* En-têtes des pages projet */
+  :root.light section[style*="position:relative"] [style*="linear-gradient(to top"] {
+    background: linear-gradient(to top, rgba(222,216,204,1) 0%, rgba(222,216,204,0.88) 45%, rgba(222,216,204,0) 80%) !important;
+  }
+  :root.light section[style*="background:#0e0e0e"],
+  :root.light [style*="linear-gradient(160deg"] {
+    background: var(--bg) !important;
+  }
+  :root.light section [style*="rgba(255,255,255,0.6)"] { color: var(--muted) !important; }
+  :root.light section svg[stroke^="rgba(255"] { stroke: var(--muted); }
   .nav-links { margin-left: auto; }
   .theme-btn {
     display: flex;
