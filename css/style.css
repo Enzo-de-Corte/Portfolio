@@ -849,6 +849,7 @@ section[style*="height:calc(100vh"] {
 img, video, iframe {
   max-width: 100% !important;
 }
+}
 /* About : encadrés affichés en entier */
 .about-bottom { flex: none; }
 .skills-panel,
