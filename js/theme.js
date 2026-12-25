@@ -83,6 +83,16 @@
     background: linear-gradient(to top, rgba(222,216,204,0.95) 0%, rgba(222,216,204,0.7) 35%, rgba(222,216,204,0) 75%);
   }
   :root.light .card-still { filter: none; }
+    /* Cartes Art */
+  :root.light .art-card .slide img,
+  :root.light .art-card:hover .slide img { filter: none; }
+  :root.light .art-card-info {
+    --text: #100f0d;
+    --muted: #26231f;
+    --accent: #875200;
+    background: linear-gradient(to top, rgba(222,216,204,0.95) 0%, rgba(222,216,204,0.55) 30%, rgba(222,216,204,0) 65%);
+  }
+  :root.light .art-card-num { color: var(--muted); }
   .nav-links { margin-left: auto; }
     /* Logos des logiciels */
   :root.light .card-logo {
