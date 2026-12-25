@@ -1,15 +1,15 @@
 (() => {
   const css = `
-  :root.light {
-    --bg: #f5f1e8;
-    --surface: #ffffff;
-    --border: #ddd6c8;
+    :root.light {
+    --bg: #ded8cc;
+    --surface: #e8e3d8;
+    --border: #c4bcac;
     --text: #1d1b18;
-    --muted: #6b655d;
-    --accent: #86662a;
-    --accent-dim: rgba(134,102,42,0.12);
+    --muted: #55504a;
+    --accent: #6e5220;
+    --accent-dim: rgba(110,82,32,0.12);
   }
-  :root.light nav { background: rgba(245,241,232,0.9); }
+  :root.light nav { background: rgba(222,216,204,0.9); }
   :root.light .btn-mail,
   :root.light .btn-send { color: #ffffff; }
 
