@@ -74,4 +74,5 @@
     else apply(light);
     try { localStorage.setItem('theme', light ? 'light' : 'dark'); } catch (e) {}
   });
+  });
 })();
