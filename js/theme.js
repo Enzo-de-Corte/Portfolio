@@ -37,7 +37,7 @@
     color: var(--accent);
     cursor: pointer;
     ::view-transition-old(root),
-    ::view-transition-new(root) { animation-duration: 0.5s; }
+    ::view-transition-new(root) { animation-duration: 0.8s; }
   }
   @media (max-width: 900px) {
     .nav-burger { margin-left: auto; }
