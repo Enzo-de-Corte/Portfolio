@@ -44,6 +44,9 @@
         :root:not(.light) section[style*="position:relative"] [style*="linear-gradient(to top"] {
     background: linear-gradient(to top, rgba(14,14,14,0.9) 0%, rgba(14,14,14,0.65) 45%, rgba(14,14,14,0) 80%) !important;
   }
+    :root:not(.light) section[style*="position:relative"] {
+    --muted: #c2bdb4;
+  }
       :root.light section[style*="position:relative"] {
     --text: #100f0d;
     --muted: #26231f;
